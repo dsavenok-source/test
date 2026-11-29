@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVIZH BRO AUTO — Офіційний перехідник</title>
+
+  <!-- Google Fonts: Montserrat, Inter (UI) & JetBrains Mono (Odometer & Tech Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Montserrat', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =======================================================
+       DARK MONOCHROME DESIGN TOKENS
+       ======================================================= */
+    :root {
+      --bg-page: #070707;
+      --bg-card: #111111;
+      --bg-elevated: #0a0a0c;
+      --bg-input: #08080a;
+      --text-primary: #ffffff;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent-bg: #ffffff;
+      --accent-text: #070707;
+      --accent-hover: #e4e4e7;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --top-glow: rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      --btn-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --backdrop-bg: rgba(0, 0, 0, 0.82);
+      --map-filter: grayscale(100%) invert(92%) contrast(95%);
+      --odo-card-bg: linear-gradient(180deg, #141416 0%, #0c0c0e 100%);
+      --odo-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --odo-window-bg: #040405;
+      --odo-window-border: rgba(255, 255, 255, 0.15);
+      --toast-bg: #ffffff;
+      --toast-text: #070707;
+    }
+
+    /* Base Styling */
+      --top-glow: rgba(0, 0, 0, 0.04);
+      --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      --btn-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      --backdrop-bg: rgba(10, 10, 10, 0.55);
+      --map-filter: grayscale(100%) contrast(1.06) brightness(1.01);
+      --odo-card-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%);
+      --odo-card-shadow: 0 6px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --odo-window-bg: #111113;
+      --odo-window-border: rgba(10, 10, 10, 0.2);
+      --toast-bg: #0a0a0a;
+      --toast-text: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #09090b;
+      --bg-card: #111113;
+      --bg-elevated: #09090b;
+      --bg-input: #09090b;
+      --text-primary: #ffffff;
+      --text-secondary: #d4d4d8;
+      --text-muted: #8c8c94;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent-bg: #ffffff;
+      --accent-text: #09090b;
+      --accent-hover: #e4e4e7;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --top-glow: rgba(255, 255, 255, 0.09);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      --btn-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --backdrop-bg: rgba(0, 0, 0, 0.8);
+      --map-filter: grayscale(100%) invert(92%) contrast(95%);
+      --odo-card-bg: linear-gradient(180deg, #141416 0%, #0d0d0f 100%);
+      --odo-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --odo-window-bg: #040405;
+      --odo-window-border: rgba(255, 255, 255, 0.15);
+      --toast-bg: #ffffff;
+      --toast-text: #09090b;
+    }
+
+    /* Base & Smooth Theme Transitions */
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .theme-pill {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-pill:hover {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+    }
+
+    .theme-accent-btn {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .theme-accent-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Service Link-Hub Buttons with Full Monochrome Inversion on Hover */
+    .service-btn {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--btn-shadow);
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .service-btn:hover {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+      transform: translateY(-2px);
+    }
+
+    .service-btn .service-sub {
+      color: var(--text-muted);
+      transition: color 0.28s ease;
+    }
+
+    .service-btn:hover .service-sub {
+      color: var(--accent-text);
+      opacity: 0.72;
+    }
+
+    .service-btn .service-icon-box {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .service-btn:hover .service-icon-box {
+      background-color: rgba(128, 128, 128, 0.16);
+      color: var(--accent-text);
+      border-color: rgba(128, 128, 128, 0.35);
+    }
+
+    .service-btn .service-arrow {
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: transform 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+    }
+
+    .service-btn:hover .service-arrow {
+      border-color: rgba(128, 128, 128, 0.4);
+      color: var(--accent-text);
+      transform: translate(2px, -2px);
+    }
+
+    /* Form Inputs */
+    .theme-input {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--text-primary);
+    }
+
+    /* Subtle Monochrome Grid & Top Glow */
+    .bg-subtle-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    .top-glow {
+      background: radial-gradient(ellipse 75% 42% at 50% -10%, var(--top-glow) 0%, transparent 72%);
+    }
+
+    /* High-Contrast Infinite Marquee */
+    .marquee-bar {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* =======================================================
+       COMPACT REALISTIC MECHANICAL CAR ODOMETER
+       ======================================================= */
+    .odo-card {
+      background: var(--odo-card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--odo-card-shadow);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    .odo-card:hover {
+      border-color: var(--text-primary);
+    }
+
+    .odo-window {
+      background: var(--odo-window-bg);
+      border: 1px solid var(--odo-window-border);
+      box-shadow:
+        inset 0 4px 8px rgba(0, 0, 0, 0.92),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.88);
+    }
+
+    .odo-drum {
+      position: relative;
+      width: 26px;
+      height: 36px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: linear-gradient(
+        180deg,
+        #070707 0%,
+        #18181b 24%,
+        #26262a 50%,
+        #161618 76%,
+        #070707 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 7px 8px -3px rgba(0, 0, 0, 0.95),
+        inset 0 -7px 8px -3px rgba(0, 0, 0, 0.95);
+    }
+
+    @media (min-width: 400px) {
+      .odo-drum {
+        width: 28px;
+        height: 38px;
+      }
+    }
+
+    /* Cylindrical highlight & shadow */
+    .odo-drum::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(255, 255, 255, 0.05) 36%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.02) 64%,
+        rgba(0, 0, 0, 0.7) 100%
+      );
+      z-index: 2;
+    }
+
+    .odo-drum::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Inverted last drum (classic mechanical odometer contrast wheel) */
+    .odo-drum-inverted {
+      background: linear-gradient(
+        180deg,
+        #b5b5b8 0%,
+        #efefef 24%,
+        #ffffff 50%,
+        #e7e7ea 76%,
+        #a8a8ad 100%
+      );
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow:
+        inset 0 7px 8px -3px rgba(0, 0, 0, 0.42),
+        inset 0 -7px 8px -3px rgba(0, 0, 0, 0.42);
+    }
+
+    .odo-drum-inverted::after {
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(255, 255, 255, 0.22) 38%,
+        rgba(255, 255, 255, 0.36) 50%,
+        rgba(0, 0, 0, 0.04) 68%,
+        rgba(0, 0, 0, 0.34) 100%
+      );
+    }
+
+    .odo-drum-inverted::before {
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    .odo-strip {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .odo-digit {
+      height: 36px;
+      line-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 19px;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    @media (min-width: 400px) {
+      .odo-digit {
+        height: 38px;
+        line-height: 38px;
+        font-size: 20px;
+      }
+    }
+
+    /* Monochrome Map Filter (Light grayscale / Dark inverted grayscale) */
+    .monochrome-map {
+      filter: var(--map-filter);
+      transition: filter 0.35s ease;
+    }
+
+    /* Entrance Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.05s; opacity: 0; }
+    .delay-2 { animation-delay: 0.1s; opacity: 0; }
+    .delay-3 { animation-delay: 0.16s; opacity: 0; }
+    .delay-4 { animation-delay: 0.22s; opacity: 0; }
+    .delay-5 { animation-delay: 0.28s; opacity: 0; }
+
+    /* Bottom Sheet Modal */
+    .sheet-backdrop {
+      background-color: var(--backdrop-bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .sheet-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+      transform: translateY(28px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.3s ease;
+    }
+
+    .sheet-backdrop.active .sheet-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Monochrome Toast */
+    #toast {
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Background Monochrome Grid & Ambient Glow -->
+  <div class="fixed inset-0 bg-subtle-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-x-0 top-0 h-[360px] top-glow pointer-events-none z-0"></div>
+
+  <!-- =========================================================
+       MAIN CENTERED MOBILE-FIRST CONTAINER (max-width: 520px)
+       ========================================================= -->
+  <main id="top" class="relative z-10 w-full max-w-[520px] mx-auto px-4 pt-5 pb-8 flex-1 flex flex-col gap-4">
+
+    <!-- =======================================================
+         1. HEADER — LOGO (LEFT) & CONTACTS (RIGHT)
+         ======================================================= -->
+    <header class="animate-fade-up theme-surface rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3.5 sm:gap-5">
+      <!-- Left: Circular Monochrome Vector Logo (Crisp on Light & Dark) -->
+      <a
+        href="#top"
+        aria-label="DVIZH BRO AUTO"
+        class="shrink-0 group relative block w-[94px] h-[94px] sm:w-[110px] sm:h-[110px] rounded-full transition-transform duration-300 hover:scale-[1.03]"
+      >
+        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_4px_14px_rgba(0,0,0,0.14)]" role="img" aria-label="Логотип DVIZH BRO AUTO">
+          <defs>
+            <path id="topArc" d="M 30,100 A 70,70 0 1,1 170,100" />
+            <path id="bottomArc" d="M 170,100 A 70,70 0 1,1 30,100" />
+          </defs>
+          <!-- Outer high-contrast emblem ring -->
+          <circle cx="100" cy="100" r="96" fill="#0d0d0f" stroke="#ffffff" stroke-width="3.5" />
+          <circle cx="100" cy="100" r="98" fill="none" stroke="#0d0d0f" stroke-width="1.5" opacity="0.25" />
+          <!-- Inner tire-tread dashed ring -->
+          <circle cx="100" cy="100" r="85" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" opacity="0.55" />
+          <!-- Inner solid ring -->
+          <circle cx="100" cy="100" r="56" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.35" />
+
+          <!-- Circular top & bottom text -->
+          <text fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="13.5" letter-spacing="3.2">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle">DVIZH BRO AUTO</textPath>
+          </text>
+          <text fill="#ffffff" font-family="JetBrains Mono, monospace" font-weight="600" font-size="9.5" letter-spacing="2.8" opacity="0.82">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">• KYIV • AUTO •</textPath>
+          </text>
+
+          <!-- Center horizontal banner lines -->
+          <line x1="28" y1="81" x2="172" y2="81" stroke="#ffffff" stroke-width="2" opacity="0.92" />
+          <line x1="28" y1="119" x2="172" y2="119" stroke="#ffffff" stroke-width="2" opacity="0.92" />
+          <rect x="20" y="83" width="160" height="34" fill="#0d0d0f" />
+
+          <!-- Minimalist Car Silhouette -->
+          <path
+            d="M72 95 L79 88.5 C81 86.8 84 86 87 86 L111 86 C115 86 118 87.2 121 89.2 L127 94 L132 95.5 C133.5 96 134 97 134 98.2 L134 100 L66 100 L66 98 C66 96.5 67.5 95.5 72 95 Z"
+            fill="#ffffff"
+            opacity="0.96"
+          />
+          <circle cx="79" cy="100" r="3.2" fill="#0d0d0f" stroke="#ffffff" stroke-width="1.8" />
+          <circle cx="121" cy="100" r="3.2" fill="#0d0d0f" stroke="#ffffff" stroke-width="1.8" />
+
+          <!-- Center Brand Stamp -->
+          <text x="100" y="114.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="11.8" letter-spacing="1.4">
+            DVIZH BRO AUTO
+          </text>
+        </svg>
+      </a>
+
+      <!-- Right: Phone Numbers with Copy Buttons + Social Links -->
+      <div class="flex-1 min-w-0 flex flex-col items-end gap-2">
+        <!-- Phone 1 -->
+        <div class="flex items-center gap-1.5 max-w-full">
+          <a
+            href="tel:+380663669509"
+            class="font-mono text-[13px] sm:text-[15px] font-semibold tracking-tight text-[var(--text-primary)] hover:opacity-65 transition whitespace-nowrap"
+          >
+            +380 (66) 366 95 09
+          </a>
+          <button
+            type="button"
+            onclick="copyText('+380663669509', 'Номер скопійовано')"
+            aria-label="Скопіювати номер +380 (66) 366 95 09"
+            title="Скопіювати номер"
+            class="theme-pill w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Phone 2 -->
+        <div class="flex items-center gap-1.5 max-w-full">
+          <a
+            href="tel:+380998016591"
+            class="font-mono text-[13px] sm:text-[15px] font-semibold tracking-tight text-[var(--text-primary)] hover:opacity-65 transition whitespace-nowrap"
+          >
+            +380 (99) 801 65 91
+          </a>
+          <button
+            type="button"
+            onclick="copyText('+380998016591', 'Номер скопійовано')"
+            aria-label="Скопіювати номер +380 (99) 801 65 91"
+            title="Скопіювати номер"
+            class="theme-pill w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Monochrome Social Links -->
+        <div class="mt-1 flex items-center justify-end gap-1.5 flex-wrap">
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/dvizh_bro_auto?evlk=MXJoNm94M2p4aHBrbg=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="theme-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium"
+            aria-label="Instagram DVIZH BRO AUTO"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span class="hidden sm:inline">Instagram</span>
+          </a>
+
+          <!-- Telegram -->
+          <a
+            href="https://t.me/+380663669509"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="theme-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium"
+            aria-label="Telegram DVIZH BRO AUTO"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+            <span class="hidden sm:inline">Telegram</span>
+          </a>
+
+          <!-- Viber -->
+          <a
+            href="viber://chat?number=%2B380663669509"
+            class="theme-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium"
+            aria-label="Viber DVIZH BRO AUTO"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span class="hidden sm:inline">Viber</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         3. HIGH-CONTRAST INFINITE MARQUEE STRIP
+         ======================================================= -->
+    <div
+      class="animate-fade-up delay-1 marquee-bar overflow-hidden rounded-xl py-2.5 select-none shadow-sm"
+      aria-hidden="true"
+    >
+      <div class="marquee-track font-mono text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.22em]">
+        <span class="px-3">DVIZH_BRO_AUTO &nbsp;•&nbsp; DVIZH_BRO_AUTO &nbsp;•&nbsp; DVIZH_BRO_AUTO &nbsp;•&nbsp; DVIZH_BRO_AUTO &nbsp;•&nbsp;</span>
+        <span class="px-3">DVIZH_BRO_AUTO &nbsp;•&nbsp; DVIZH_BRO_AUTO &nbsp;•&nbsp; DVIZH_BRO_AUTO &nbsp;•&nbsp; DVIZH_BRO_AUTO &nbsp;•&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         4. COMPACT MECHANICAL CAR ODOMETER («ПРОДАНО АВТО»)
+         ======================================================= -->
+    <section class="animate-fade-up delay-2 flex justify-center py-0.5">
+      <div
+        id="odometerCard"
+        role="button"
+        tabindex="0"
+        aria-label="Одометр: 1486 проданих авто. Натисніть, щоб прокрутити знову."
+        title="Натисніть, щоб прокрутити одометр"
+        class="odo-card w-fit mx-auto cursor-pointer rounded-2xl px-4 py-2.5 flex flex-col items-center gap-2 active:scale-[0.98] select-none"
+      >
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)] leading-none">
+          ПРОДАНО АВТО
+        </span>
+
+        <!-- Recessed Mechanical Drum Window -->
+        <div class="odo-window rounded-lg p-1.5">
+          <div id="odoDrums" class="flex items-center gap-[3px]">
+            <!-- 6 mechanical drums populated & animated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. FOUR VERTICAL SERVICE BUTTONS (Перехідник)
+         ======================================================= -->
+    <section aria-label="Послуги DVIZH BRO AUTO" class="animate-fade-up delay-3 flex flex-col gap-3">
+
+      <!-- Button 1: Терміновий викуп авто -->
+      <button
+        type="button"
+        onclick="openServiceSheet('buyout')"
+        class="service-btn w-full rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3.5 text-left active:scale-[0.99]"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="service-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20"></path>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-[15px] sm:text-base font-bold tracking-tight leading-snug">
+              Терміновий викуп авто
+            </h2>
+            <p class="service-sub mt-0.5 text-xs truncate">
+              Оцінка за 15 хв · Гроші одразу
+            </p>
+          </div>
+        </div>
+        <span class="service-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-base">
+          ↗
+        </span>
+      </button>
+
+      <!-- Button 2: Продаж авто з пробігом -->
+      <button
+        type="button"
+        onclick="openServiceSheet('sales')"
+        class="service-btn w-full rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3.5 text-left active:scale-[0.99]"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="service-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+              <circle cx="6.5" cy="16.5" r="2.5"></circle>
+              <circle cx="16.5" cy="16.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-[15px] sm:text-base font-bold tracking-tight leading-snug">
+              Продаж авто з пробігом
+            </h2>
+            <p class="service-sub mt-0.5 text-xs truncate">
+              Перевірені авто в наявності
+            </p>
+          </div>
+        </div>
+        <span class="service-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-base">
+          ↗
+        </span>
+      </button>
+
+      <!-- Button 3: Підбір авто під ключ -->
+      <button
+        type="button"
+        onclick="openServiceSheet('selection')"
+        class="service-btn w-full rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3.5 text-left active:scale-[0.99]"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="service-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-[15px] sm:text-base font-bold tracking-tight leading-snug">
+              Підбір авто під ключ
+            </h2>
+            <p class="service-sub mt-0.5 text-xs truncate">
+              Повна перевірка та супровід
+            </p>
+          </div>
+        </div>
+        <span class="service-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-base">
+          ↗
+        </span>
+      </button>
+
+      <!-- Button 4: Авто в лізинг -->
+      <button
+        type="button"
+        onclick="openServiceSheet('leasing')"
+        class="service-btn w-full rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3.5 text-left active:scale-[0.99]"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="service-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-[15px] sm:text-base font-bold tracking-tight leading-snug">
+              Авто в лізинг
+            </h2>
+            <p class="service-sub mt-0.5 text-xs truncate">
+              Швидке оформлення від 20% внеску
+            </p>
+          </div>
+        </div>
+        <span class="service-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-base">
+          ↗
+        </span>
+      </button>
+
+    </section>
+
+    <!-- =======================================================
+         6. LOCATION & MONOCHROME MAP SECTION
+         ======================================================= -->
+    <section aria-label="Адреса майданчика та карта" class="animate-fade-up delay-4 theme-surface rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--text-muted)]">НАШ МАЙДАНЧИК</span>
+          <h3 class="mt-1 text-base sm:text-[17px] font-bold text-[var(--text-primary)] leading-snug">
+            Софіївська Борщагівка,<br />вул. Київська, 3
+          </h3>
+          <p class="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)]"></span>
+            <span>Пн–Нд: 09:00 – 20:00</span>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="copyText('Софіївська Борщагівка, вул. Київська, 3', 'Адресу скопійовано')"
+          class="theme-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Копіювати</span>
+        </button>
+      </div>
+
+      <!-- Theme-Adaptive Monochrome Google Maps Embed -->
+      <div class="relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] h-[220px] sm:h-[235px]">
+        <iframe
+          title="Локація DVIZH BRO AUTO — Софіївська Борщагівка, вул. Київська, 3"
+          src="https://www.google.com/maps?q=Софіївська%20Борщагівка,%20вул.%20Київська,%203&output=embed"
+          class="w-full h-full border-0 monochrome-map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Route Directions Button -->
+      <a
+        href="https://maps.google.com/?q=Софіївська+Борщагівка,+вул.+Київська,+3"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="theme-accent-btn w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Прокласти маршрут</span>
+        <span>↗</span>
+      </a>
+    </section>
+
+    <!-- =======================================================
+         7. MINIMALIST FOOTER
+         ======================================================= -->
+    <footer class="animate-fade-up delay-5 pt-3 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[var(--text-muted)] border-t border-[var(--border-subtle)]">
+      <span>© 2026 DVIZH BRO AUTO</span>
+      <a
+        href="https://www.instagram.com/dvizh_bro_auto?evlk=MXJoNm94M2p4aHBrbg=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--text-primary)] hover:opacity-65 transition font-semibold"
+      >
+        @dvizh_bro_auto ↗
+      </a>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       SERVICE DETAIL SLIDE-UP MODAL / BOTTOM SHEET
+       ========================================================= -->
+  <div
+    id="serviceSheet"
+    class="sheet-backdrop fixed inset-0 z-50 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sheetTitle"
+  >
+    <div class="sheet-panel w-full max-w-[500px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border-t sm:border p-5 sm:p-6 shadow-2xl">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)]">
+        <button
+          type="button"
+          onclick="closeServiceSheet()"
+          class="theme-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium"
+        >
+          <span>←</span>
+          <span>Назад</span>
+        </button>
+        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--text-muted)]">DVIZH BRO AUTO</span>
+      </div>
+
+      <!-- Dynamic Content -->
+      <div class="mt-5">
+        <h2 id="sheetTitle" class="text-lg sm:text-xl font-bold text-[var(--text-primary)]"></h2>
+        <p id="sheetSubtitle" class="mt-1.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed"></p>
+
+        <!-- Key Advantages -->
+        <ul id="sheetBenefits" class="mt-4 space-y-2.5"></ul>
+
+        <!-- Mini Request Form -->
+        <div id="sheetFormWrapper" class="mt-6 pt-5 border-t border-[var(--border-subtle)]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-3">Залишити заявку</p>
+          <form id="serviceRequestForm" class="space-y-3">
+            <input
+              id="reqName"
+              type="text"
+              required
+              placeholder="Ваше ім'я"
+              class="theme-input w-full px-4 py-3 rounded-xl text-sm"
+            />
+            <input
+              id="reqPhone"
+              type="tel"
+              required
+              placeholder="Телефон (+380 ...)"
+              class="theme-input w-full px-4 py-3 rounded-xl text-sm"
+            />
+            <input
+              id="reqComment"
+              type="text"
+              placeholder="Коментар"
+              class="theme-input w-full px-4 py-3 rounded-xl text-sm"
+            />
+            <button
+              type="submit"
+              class="theme-accent-btn w-full py-3.5 rounded-xl text-sm font-semibold"
+            >
+              Надіслати заявку
+            </button>
+          </form>
+        </div>
+
+        <!-- Inline Form Confirmation -->
+        <div id="sheetSuccess" class="hidden mt-6 p-5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-center">
+          <div class="w-11 h-11 mx-auto rounded-full bg-[var(--accent-bg)] text-[var(--accent-text)] flex items-center justify-center text-lg font-bold">✓</div>
+          <p class="mt-3 text-sm font-bold text-[var(--text-primary)]">Заявку надіслано</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">Ми зв'яжемося з вами найближчим часом.</p>
+        </div>
+
+        <!-- Direct Contact Buttons -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a
+            href="https://www.instagram.com/dvizh_bro_auto?evlk=MXJoNm94M2p4aHBrbg=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="theme-pill py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Написати в Instagram</span>
+          </a>
+
+          <a
+            href="tel:+380663669509"
+            class="theme-pill py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Зателефонувати</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MONOCHROME TOAST NOTIFICATION
+       ========================================================= -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-full text-xs font-semibold shadow-2xl whitespace-nowrap"
+  >
+    Скопійовано
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+       ========================================================= -->
+  <script>
+    /**
+     * Target Sold Cars Count for the Mechanical Odometer (001486)
+     */
+    const ODOMETER_TARGET = 1486;
+    let isOdometerRolling = false;
+    let toastTimer = null;
+
+    /**
+     * Service Details for the 4 Link-Hub Buttons
+     */
+    const SERVICES = {
+      buyout: {
+        title: 'Терміновий викуп авто',
+        subtitle: 'Викупаємо автомобілі у день звернення з чесною ринковою оцінкою за 15 хвилин та миттєвим розрахунком.',
+        placeholder: 'Марка, модель, рік та пробіг вашого авто',
+        benefits: [
+          'Оцінка автомобіля за 15 хвилин онлайн або на майданчику',
+          'Виплата до 95% від ринкової вартості одразу на місці',
+          'Повне юридичне переоформлення беремо на себе',
+          'Можливий виїзд оцінювача по Києву та області'
+        ]
+      },
+      sales: {
+        title: 'Продаж авто з пробігом',
+        subtitle: 'Перевірені автомобілі з прозорою історією в наявності на нашому майданчику на Софіївській Борщагівці.',
+        placeholder: 'Яка модель або бюджет вас цікавить?',
+        benefits: [
+          'Кожне авто пройшло технічну та комп’ютерну діагностику',
+          'Чесний пробіг та підтверджена юридична чистота',
+          'Тест-драйв та перевірка на будь-якому вашому СТО',
+          'Можливий обмін (Trade-In) на ваш поточний автомобіль'
+        ]
+      },
+      selection: {
+        title: 'Підбір авто під ключ',
+        subtitle: 'Знайдемо найкращий автомобіль під ваш бюджет із повною діагностикою кузова, двигуна, пробігу та всіх баз.',
+        placeholder: 'Бажана марка, рік та орієнтовний бюджет',
+        benefits: [
+          'Комплексна діагностика за 120+ параметрами та замір ЛФП',
+          'Перевірка по всіх юридичних, страхових та дилерських базах',
+          'Аргументований торг із продавцем на вашу користь',
+          'Повний супровід угоди до постановки на облік'
+        ]
+      },
+      leasing: {
+        title: 'Авто в лізинг',
+        subtitle: 'Швидке та прозоре оформлення перевіреного автомобіля в лізинг від 20% першого внеску.',
+        placeholder: 'Авто, яке цікавить, та комфортний перший внесок',
+        benefits: [
+          'Мінімальний пакет документів та рішення за 1 день',
+          'Перший внесок від 20% та термін від 12 до 60 місяців',
+          'Оформлення для фізичних та юридичних осіб',
+          'Видача авто одразу після підписання договору'
+        ]
+      }
+    };
+
+    /**
+     * Show Monochrome Toast Message
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    /**
+     * Copy Text to Clipboard (iFrame-safe via execCommand)
+     */
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg || 'Скопійовано');
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('Не вдалося скопіювати');
+      }
+    }
+
+    /**
+     * Build and Roll the 6-Drum Mechanical Car Odometer
+     */
+    function initOdometer(targetNumber, isReplay = false) {
+      const container = document.getElementById('odoDrums');
+      if (!container || isOdometerRolling) return;
+
+      isOdometerRolling = true;
+      const digits = String(targetNumber).padStart(6, '0').split('').map(Number);
+
+      // Realistic staggered rotations like a mechanical mileage wheel
+      const extraRotations = [0, 0, 0, 1, 2, 3];
+      const durations = [0.85, 0.95, 1.3, 1.7, 2.1, 2.5];
+
+      container.innerHTML = '';
+      const stripRefs = [];
+
+      digits.forEach((targetDigit, index) => {
+        const isLastDrum = index === digits.length - 1;
+        const drum = document.createElement('div');
+        drum.className = isLastDrum ? 'odo-drum odo-drum-inverted' : 'odo-drum';
+
+        const strip = document.createElement('div');
+        strip.className = 'odo-strip';
+
+        const totalSteps = extraRotations[index] * 10 + targetDigit;
+
+        for (let step = 0; step <= totalSteps; step++) {
+          const cell = document.createElement('div');
+          cell.className = isLastDrum
+            ? 'odo-digit text-black'
+            : 'odo-digit text-white';
+          cell.textContent = String(step % 10);
+          strip.appendChild(cell);
+        }
+
+        strip.style.transform = 'translateY(0px)';
+        drum.appendChild(strip);
+        container.appendChild(drum);
+
+        stripRefs.push({
+          drum,
+          el: strip,
+          steps: totalSteps,
+          duration: isReplay ? durations[index] * 0.72 : durations[index],
+          delay: index * 0.05
+        });
+      });
+
+      const digitHeight = stripRefs[0] ? stripRefs[0].drum.clientHeight : 36;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          stripRefs.forEach(({ el, steps, duration, delay }) => {
+            if (steps > 0) {
+              el.style.transition = `transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`;
+              el.style.transform = `translateY(-${steps * digitHeight}px)`;
+            }
+          });
+        });
+      });
+
+      setTimeout(() => {
+        isOdometerRolling = false;
+      }, isReplay ? 1950 : 2700);
+    }
+
+    /**
+     * Open Service Modal / Bottom Sheet
+     */
+    function openServiceSheet(serviceKey) {
+      const data = SERVICES[serviceKey];
+      if (!data) return;
+
+      document.getElementById('sheetTitle').textContent = data.title;
+      document.getElementById('sheetSubtitle').textContent = data.subtitle;
+      document.getElementById('reqComment').placeholder = data.placeholder;
+
+      document.getElementById('sheetBenefits').innerHTML = data.benefits
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+            <span class="w-4 h-4 rounded-full bg-[var(--accent-bg)] text-[var(--accent-text)] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      document.getElementById('sheetFormWrapper').classList.remove('hidden');
+      document.getElementById('sheetSuccess').classList.add('hidden');
+      document.getElementById('serviceRequestForm').reset();
+
+      document.getElementById('serviceSheet').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Close Service Modal / Bottom Sheet
+     */
+    function closeServiceSheet() {
+      document.getElementById('serviceSheet').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Initialize App on DOM Ready
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        // Initial mechanical odometer roll
+        setTimeout(() => initOdometer(ODOMETER_TARGET, false), 220);
+
+        // Click / Enter replay on odometer
+        const odoCard = document.getElementById('odometerCard');
+        const replayOdometer = () => {
+          initOdometer(ODOMETER_TARGET, true);
+          showToast('Оновлено лічильник проданих авто');
+        };
+
+        if (odoCard) {
+          odoCard.addEventListener('click', replayOdometer);
+          odoCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              replayOdometer();
+            }
+          });
+        }
+
+        // Modal backdrop & Escape key close
+        const sheet = document.getElementById('serviceSheet');
+        sheet.addEventListener('click', (e) => {
+          if (e.target === sheet) closeServiceSheet();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeServiceSheet();
+        });
+
+        // Mini-form submission handler
+        document.getElementById('serviceRequestForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('sheetFormWrapper').classList.add('hidden');
+          document.getElementById('sheetSuccess').classList.remove('hidden');
+          showToast('Заявку успішно надіслано');
+        });
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
